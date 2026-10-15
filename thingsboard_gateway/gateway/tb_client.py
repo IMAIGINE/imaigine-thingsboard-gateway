@@ -31,6 +31,7 @@ import socks
 from simplejson import dumps, load
 
 from thingsboard_gateway.gateway.constants import DEV_MODE_PARAMETER_NAME, PROVISIONED_CREDENTIALS_FILENAME
+from thingsboard_gateway.gateway.topic_prefix import apply_topic_prefix
 from thingsboard_gateway.tb_utility.tb_utility import TBUtility
 
 try:
@@ -246,6 +247,11 @@ class TBClient(threading.Thread):
                                               quality_of_service=self.__default_quality_of_service,
                                               client_id=self.__client_id)
 
+        topic_prefix = environ.get('TB_GW_TOPIC_PREFIX') or self.__config.get('topicPrefix')
+        if apply_topic_prefix(self.client._client, topic_prefix) is not None:  # noqa pylint: disable=protected-access
+            self.__logger.info("MQTT topic prefix enabled: %s(up|down)/...",
+                               self.client._client._tb_topic_prefixer.prefix)  # noqa pylint: disable=protected-access
+
         self.__ca_cert = self.__get_path_to_cert(credentials.get("caCert")) \
             if credentials.get("caCert") is not None else None
         if env_vars.get('caCert') is not None:
@@ -383,6 +389,10 @@ class TBClient(threading.Thread):
             if ((isinstance(result_code, int) and result_code == 0) or
                     (hasattr(result_code, 'value') and result_code.value == 0)):
                 self.__is_connected = True
+                if getattr(self.client._client, '_tb_topic_prefixer', None) is not None:  # noqa pylint: disable=protected-access
+                    # A plain broker never answers getSessionLimits; without this the gateway would wait
+                    # for it forever and never report itself connected. Local rate limits apply instead.
+                    self.client.rate_limits_received = True
                 if self.__initial_connection_done:
                     self.client.rate_limits_received = True  # Added to avoid stuck on reconnect, if rate limits reached,
                     # TODO: move to high priority.

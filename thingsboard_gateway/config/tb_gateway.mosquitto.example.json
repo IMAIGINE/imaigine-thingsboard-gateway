@@ -1,0 +1,69 @@
+{
+  "thingsboard": {
+    "host": "192.168.1.10",
+    "port": 1883,
+    "remoteShell": false,
+    "remoteConfiguration": false,
+    "latencyDebugMode": false,
+    "statistics": {
+      "enable": true,
+      "enableCustom": false,
+      "statsSendPeriodInSeconds": 60,
+      "customStatsSendPeriodInSeconds": 3600
+    },
+    "deviceFiltering": {
+      "enable": false,
+      "filterFile": "list.json"
+    },
+    "maxPayloadSizeBytes": 8196,
+    "minPackSendDelayMS": 50,
+    "minPackSizeToSend": 500,
+    "checkConnectorsConfigurationInSeconds": 60,
+    "handleDeviceRenaming": true,
+    "security": {
+      "type": "usernamePassword",
+      "clientId": "acme-hq-gw1",
+      "username": "acme-hq-gw1",
+      "password": "CHANGE_ME"
+    },
+    "qos": 1,
+    "reportStrategy": {
+      "type": "ON_RECEIVED"
+    },
+    "checkingDeviceActivity": {
+      "checkDeviceInactivity": false,
+      "inactivityTimeoutSeconds": 300,
+      "inactivityCheckPeriodSeconds": 10
+    },
+    "rateLimits": "100:1,6000:60,",
+    "dpRateLimits": "2000:1,120000:60,",
+    "messagesRateLimits": "100:1,6000:60,",
+    "deviceMessagesRateLimits": "100:1,6000:60,",
+    "deviceRateLimits": "100:1,6000:60,",
+    "deviceDpRateLimits": "2000:1,120000:60,",
+    "topicPrefix": "gw/acme-hq-gw1"
+  },
+  "storage": {
+    "type": "file",
+    "read_records_count": 100,
+    "max_records_count": 100000,
+    "data_folder_path": "./data/",
+    "max_file_count": 10,
+    "max_read_records_count": 10,
+    "max_records_per_file": 10000,
+    "data_file_path": "./data/",
+    "messages_ttl_check_in_hours": 1,
+    "messages_ttl_in_days": 3
+  },
+  "grpc": {
+    "enabled": false,
+    "serverPort": 9595,
+    "keepAliveTimeMs": 10001,
+    "keepAliveTimeoutMs": 5000,
+    "keepAlivePermitWithoutCalls": true,
+    "maxPingsWithoutData": 0,
+    "minTimeBetweenPingsMs": 10000,
+    "minPingIntervalWithoutDataMs": 5000
+  },
+  "connectors": []
+}

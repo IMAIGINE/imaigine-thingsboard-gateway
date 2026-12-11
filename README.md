@@ -110,6 +110,24 @@ We welcome contributions! Feel free to fork the repo, open PRs, or help triage i
 
 ---
 
+## Limpeza depois de integrar
+
+Regra da organização, versão completa em
+[imaigine-platform](https://github.com/IMAIGINE/imaigine-platform/blob/main/docs/operacao/limpeza-depois-de-integrar.md).
+
+- A branch remota apaga-se sozinha ao integrar o PR (definição do GitHub
+  «Automatically delete head branches»); não se recria.
+- Depois de integrar: apagar a branch local e o worktree usado
+  (`git worktree remove` e `git worktree prune`) e correr `git fetch --prune`.
+- Apagar o que se criou só para o trabalho: ficheiros temporários, tarballs,
+  contentores, volumes e stacks Docker de teste levantados para esse trabalho
+  (não os de outras sessões), `venv`s e `node_modules` em pastas temporárias.
+- No servidor, depois de um deploy verificado: retirar as releases, pacotes e
+  árvores antigas segundo a retenção do runbook do produto (fica a anterior
+  para rollback). Nunca apagar cópias de segurança nem nada com segredos sem
+  confirmar primeiro.
+- Nunca apagar ramos de outras pessoas nem PRs abertos.
+
 ## ⚖️ License
 
 This project is licensed under the [Apache 2.0 License](./LICENSE).
